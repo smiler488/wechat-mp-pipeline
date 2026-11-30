@@ -426,13 +426,12 @@ def main() -> int:
 
     # --- 1. 署名与标题 ---
     if re.search(r"author:\s*良超", raw):
-        add("✗", "署名错误：front matter 写了「良超」", ["author 必须为 smiler488-AI4PlantSciences"])
-    elif not re.search(r"author:\s*smiler488-AI4PlantSciences", raw):
-        # 2026-11-27 良超定：署名全号统一 smiler488-AI4PlantSciences（旧署名 smiler488 作废）。
-        # 微信 API 作者字段限 ≤16 字符（45110），publish.py 推送时自动降级占位放行，
-        # 推完须到 mp 后台（或桌面自动化）把作者改回完整署名——front matter 必须写完整署名。
-        add("✗", "署名未用统一格式（2026-11-27 全号统一）",
-            ["author: smiler488-AI4PlantSciences（API 超 16 字符自动占位，推完后台改回）"])
+        add("✗", "署名错误：front matter 写了「良超」", ["author 必须为 smiler488"])
+    elif not re.search(r"author:\s*smiler488(-AI4PlantSciences)?\s*$", raw, flags=re.M):
+        # 2026-11-30 良超定：作者字段固定 smiler488，不再改全号（API ≤16 字符本就存不下全号）。
+        # 旧全号写法 smiler488-AI4PlantSciences 为存量兼容放行（2026-11-27 稿），新稿一律 smiler488。
+        add("✗", "署名未用统一格式（2026-11-30 作者字段固定 smiler488）",
+            ["author: smiler488"])
 
     m_title = re.search(r"^title:\s*(.+)$", raw, flags=re.M)
     if m_title:
